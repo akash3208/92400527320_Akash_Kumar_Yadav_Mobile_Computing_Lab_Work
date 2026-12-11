@@ -1,0 +1,46 @@
+
+package com.rb.radiobutton;
+
+import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    RadioGroup rg;
+    RadioButton rb1, rb2, rb3;
+    ImageView img;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        rg = findViewById(R.id.rg);
+        rb1 = findViewById(R.id.rb1);
+        rb2 = findViewById(R.id.rb2);
+        rb3 = findViewById(R.id.rb3);
+        img = findViewById(R.id.img);
+
+        rg.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+
+                if (checkedId == R.id.rb1) {
+                    img.setImageResource(R.drawable.india);
+                }
+                else if (checkedId == R.id.rb2) {
+                    img.setImageResource(R.drawable.australia);
+                }
+                else if (checkedId == R.id.rb3) {
+                    img.setImageResource(R.drawable.canada);
+                }
+
+            }
+        });
+
+    }
+}
