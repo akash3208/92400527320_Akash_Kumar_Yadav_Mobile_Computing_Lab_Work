@@ -1,0 +1,59 @@
+package com.mm.checkbutton;
+
+import android.os.Bundle;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+import android.widget.ToggleButton;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView tv;
+    CheckBox cb;
+
+    ToggleButton tb;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+
+        tv = findViewById(R.id.textview);
+        cb = findViewById(R.id.checkbox);
+        tb = findViewById(R.id.togglebtn);
+
+        cb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+                if(isChecked)
+                {
+                    tv.setTextSize(30);
+                }
+                else {
+                    tv.setTextSize(20);
+                }
+            }
+        });
+
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+                if(isChecked)
+                {
+                    tv.setTextSize(30);
+                }
+                else {
+                    tv.setTextSize(20);
+                }
+            }
+        });
+    }
+}
